@@ -21,9 +21,12 @@ palette = 7=#BFBDB6
 
 keybind = global:cmd+backquote=toggle_quick_terminal
 macos-hidden = always
+copy-on-select = clipboard
+
+shell-integration-features = sudo
 
 quick-terminal-size = 100%
 quick-terminal-animation-duration = 0
 
 # https://github.com/sahaj-b/cursor-shaders
-custom-shader = shaders/ghostty/cursor_warp.glsl
+# custom-shader = shaders/ghostty/cursor_warp.glsl

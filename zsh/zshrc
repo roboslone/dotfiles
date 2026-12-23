@@ -4,11 +4,11 @@
     [ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
     source "${ZINIT_HOME}/zinit.zsh"
 
-    zinit light zsh-users/zsh-completions
-    zinit light zsh-users/zsh-autosuggestions
-    zinit light zsh-users/zsh-syntax-highlighting
-    zinit light romkatv/powerlevel10k
-    zinit light Aloxaf/fzf-tab
+    zinit load zsh-users/zsh-completions
+    zinit load zsh-users/zsh-autosuggestions
+    zinit load zsh-users/zsh-syntax-highlighting
+    zinit load romkatv/powerlevel10k
+    zinit load Aloxaf/fzf-tab
 
 # prompt
     source ~/.config/dotfiles/zsh/p10k.zsh
@@ -34,7 +34,6 @@
     HISTSIZE=100000
     SAVEHIST=$HISTSIZE
     HISTFILE=~/.zsh_history
-    HISTDUP=erase
     setopt appendhistory
     setopt sharehistory
     setopt hist_ignore_space
@@ -77,10 +76,6 @@
 
     [[ -n $PLATFORM_DARWIN ]] && alias ls='/opt/homebrew/bin/gls --color=auto -F --group-directories-first'
 
-    alias psql='docker run --rm -it -v /Users/roboslone/Documents/videocentrix/web/gapi/src/config:/config postgres:17 psql'
-    alias pg_dump='docker run --rm -it -v /Users/roboslone/Documents/videocentrix/web/gapi/src/config:/config postgres:17 pg_dump'
-    alias pg_restore='docker run --rm -it -v /Users/roboslone/Documents/videocentrix/web/gapi/src/config:/config postgres:17 pg_restore'
-
 # constants
     WORDCHARS="@"
 
@@ -97,10 +92,14 @@
     function bup() {
         if [[ -n $PLATFORM_DARWIN ]]; then
             mas outdated && mas upgrade
+            brew update && brew upgrade --greedy
+            brew doctor
+            brew cleanup
         fi
 
-        brew update && brew upgrade --greedy
-        brew doctor
+        if [[ -n $PLATFORM_LINUX ]]; then
+            sudo apt-get -y update && sudo NEEDRESTART_MODE=a apt-get -y upgrade && sudo apt-get -y autoremove
+        fi
 
         zinit self-update && zinit update --parallel --quiet --all && zinit cclear
     }
@@ -117,8 +116,7 @@
     }
 
     function gc() {
-        git commit -m "$@"
-        git push
+        git commit -m "$@" && git push
     }
 
 # path

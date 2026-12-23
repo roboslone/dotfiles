@@ -133,17 +133,14 @@
     export PATH="/opt/homebrew/sbin:$PATH"
 
 # includes
-    # local
     if [[ -e ~/.zshrc.local ]]; then
         source ~/.zshrc.local
     fi
 
-    # fzf
+    if [[ -e ~/iCloud/.zshrc.cloud ]]; then
+        source ~/iCloud/.zshrc.cloud
+    fi
+
     if [[ -e ~/.config/dotfiles/fzf/fzf.zsh ]]; then
         source ~/.config/dotfiles/fzf/fzf.zsh
     fi
-
-    # # iTerm2
-    # if [[ -e ~/.config/dotfiles/zsh/.iterm2_shell_integration.zsh ]]; then
-    #     source ~/.config/dotfiles/zsh/.iterm2_shell_integration.zsh
-    # fi

@@ -11,7 +11,7 @@ cmd = ["brew update", "brew upgrade --greedy", "brew doctor", "brew cleanup"]
 [tasks.update-apt]
 desc = "update apt"
 condition = ["command -v sudo", "command -v apt-get"]
-env = { "NEEDRESTART_MODE" = "a" }
+env = { "NEEDRESTART_MODE" = "a", "DEBIAN_FRONTEND" = "noninteractive" }
 cmd = [
     "sudo apt-get -y update",
     "sudo apt-get -y upgrade",

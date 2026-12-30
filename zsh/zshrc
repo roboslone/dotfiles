@@ -102,30 +102,7 @@
 
 # functions
     function bup() {
-        if [[ -n $PLATFORM_DARWIN ]]; then
-            echo -e "${_arrow} Updating ${_fg_green}AppStore${_reset}..."
-            mas outdated && mas upgrade
-
-            echo -e "${_arrow} Updating ${_fg_green}brew${_reset}..."
-            brew update && brew upgrade --greedy
-            brew doctor
-            brew cleanup
-        fi
-
-        if [[ -n $PLATFORM_LINUX ]]; then
-            echo -e "${_arrow} Updating ${_fg_green}apt${_reset}..."
-            sudo apt-get -y update && sudo NEEDRESTART_MODE=a apt-get -y upgrade && sudo apt-get -y autoremove
-        fi
-
-        if [[ -e ~/.config/docker ]]; then
-            echo -e "${_arrow} Updating ${_fg_green}docker compose${_reset}..."
-            cd ~/.config/docker
-            docker compose pull && docker compose up -d --remove-orphans
-            cd -
-        fi
-
-        echo -e "${_arrow} Updating ${_fg_green}zinit${_reset}..."
-        zinit self-update && zinit update --parallel --quiet --all && zinit cclear
+        cmdag --show-tree true 'update-*'
     }
 
     function gp() {

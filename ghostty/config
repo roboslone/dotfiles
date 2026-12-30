@@ -19,7 +19,7 @@ palette = 5=#D2A6FF
 palette = 6=#48E5C2
 palette = 7=#BFBDB6
 
-keybind = global:cmd+backquote=toggle_quick_terminal
+keybind = global:cmd+`=toggle_quick_terminal
 macos-hidden = always
 copy-on-select = clipboard
 

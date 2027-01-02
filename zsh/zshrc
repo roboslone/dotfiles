@@ -102,7 +102,7 @@
 
 # functions
     function bup() {
-        cmdag --show-tree true 'update-*'
+        cmdag 'update-*' "$@"
     }
 
     function gp() {

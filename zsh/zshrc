@@ -102,7 +102,7 @@
 
 # functions
     function bup() {
-        cmdag 'update-*' "$@"
+        cmdag --spec ~/.config/dotfiles/provision/update/tasks.toml '*' "$@"
     }
 
     function gp() {

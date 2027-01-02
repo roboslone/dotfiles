@@ -1,14 +1,14 @@
-[tasks.update-mas]
+[tasks.mas]
 desc = "update app store"
 condition = "command -v mas"
 cmd = ["mas outdated", "mas upgrade"]
 
-[tasks.update-brew]
+[tasks.brew]
 desc = "update brew"
 condition = "command -v brew"
 cmd = ["brew update", "brew upgrade --greedy", "brew doctor", "brew cleanup"]
 
-[tasks.update-apt]
+[tasks.apt]
 desc = "update apt"
 condition = ["command -v sudo", "command -v apt-get"]
 env = { "NEEDRESTART_MODE" = "a", "DEBIAN_FRONTEND" = "noninteractive" }
@@ -18,13 +18,13 @@ cmd = [
     "sudo apt-get -y autoremove",
 ]
 
-[tasks.update-docker]
+[tasks.docker]
 desc = "update docker compose"
 condition = "test -d ~/.config/docker"
 dir = "~/.config/docker"
 cmd = ["docker compose pull", "docker compose up -d --remove-orphans"]
 
-[tasks.update-zinit]
+[tasks.zinit]
 desc = "update zinit"
 condition = "test -f ~/.zshrc"
 cmd = [
